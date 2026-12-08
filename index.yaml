@@ -4,6 +4,49 @@ entries:
   - annotations:
       artifacthub.io/changes: |
         - kind: changed
+          description: Track Authup v1.0.0-beta.78; three database migrations run in the pre-upgrade migration Job, no chart value changes
+        - kind: changed
+          description: The image no longer strips a server/core prefix from the command and the worker answers GET / with 404; the chart's default args and /livez, /readyz probes are unaffected
+        - kind: changed
+          description: The first server start after the upgrade types the attribute rows an older release wrote before it listens; raise server.startupProbe.failureThreshold for very large attribute tables
+      artifacthub.io/license: Apache-2.0
+      artifacthub.io/links: |
+        - name: Documentation
+          url: https://authup.org
+        - name: Source
+          url: https://github.com/authup/helm
+    apiVersion: v2
+    appVersion: 1.0.0-beta.78
+    created: "2026-12-08T18:26:39.651901342Z"
+    description: Authup is an authentication & authorization system. This chart deploys
+      its combined or split API, console and worker roles, with optional built-in
+      PostgreSQL, MySQL and Valkey instances.
+    digest: 97d16c471fa8294d436e797c2093f35b1aa38edd4ba0c35eee484fe18264528e
+    home: https://authup.org
+    icon: https://raw.githubusercontent.com/authup/helm/master/assets/icon.svg
+    keywords:
+    - authup
+    - authentication
+    - authorization
+    - oauth2
+    - oidc
+    - identity
+    - sso
+    kubeVersion: '>=1.25.0-0'
+    maintainers:
+    - name: tada5hi
+      url: https://github.com/tada5hi
+    name: authup
+    sources:
+    - https://github.com/authup/helm
+    - https://github.com/authup/authup
+    type: application
+    urls:
+    - https://github.com/authup/helm/releases/download/authup-0.5.8/authup-0.5.8.tgz
+    version: 0.5.8
+  - annotations:
+      artifacthub.io/changes: |
+        - kind: changed
           description: Track Authup v1.0.0-beta.77; no image entrypoint, CLI role, port or migration change
         - kind: changed
           description: The admin and account console shells send a script Content-Security-Policy; ADMIN_CONSOLE_CSP_ENABLED / ACCOUNT_CONSOLE_CSP_ENABLED (default true) turn it off through the config values
@@ -731,4 +774,4 @@ entries:
     urls:
     - https://github.com/authup/helm/releases/download/authup-0.1.0/authup-0.1.0.tgz
     version: 0.1.0
-generated: "2026-11-24T08:11:33.723297984Z"
+generated: "2026-12-08T18:26:39.651967182Z"
