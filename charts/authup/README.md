@@ -7,9 +7,9 @@
 # authup
 
 ![Version](https://img.shields.io/badge/Version-0.5.7?style=flat-square&color=informational) <!-- x-release-please-version -->
-![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 1.0.0-beta.77](https://img.shields.io/badge/AppVersion-1.0.0--beta.77-informational?style=flat-square)
+![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 1.0.0-beta.78](https://img.shields.io/badge/AppVersion-1.0.0--beta.78-informational?style=flat-square)
 
-Authup is an authentication & authorization system. This chart deploys its combined or split API, console and worker roles, with optional built-in PostgreSQL, MySQL and Valkey instances. It runs Authup v1.0.0-beta.77's
+Authup is an authentication & authorization system. This chart deploys its combined or split API, console and worker roles, with optional built-in PostgreSQL, MySQL and Valkey instances. It runs Authup v1.0.0-beta.78's
 role-based CLI topology:
 
 - one combined API and console workload by default (`start`)
@@ -127,6 +127,29 @@ Notable operational facts (enforced or warned about by the chart):
   env name/value pairs), `server.extraEnvVars`, or a mounted
   `server.configuration` file. See the
   [Authup configuration reference](https://authup.org).
+
+## Upgrading to Authup v1.0.0-beta.78
+
+Beta.78 changes no CLI role, port or chart value. The migration Job applies
+three database migrations before the new pods start. Check the upstream
+[upgrade guide](https://github.com/authup/authup/blob/master/docs/src/guide/deployment/upgrading.md)
+for the API changes (custom attributes under `attributes`, client deletes
+cascading to the roles and permissions a client owns, `415` for other body
+media types, ...):
+
+- **The `server/core` command prefix is gone.** The image no longer strips it,
+  and the worker answers `GET /` with 404. The chart's default args and its
+  `/livez` / `/readyz` probes are unaffected; remove the prefix from any
+  `server.args` / `worker.args` override that still carries it.
+- **Integer variables must be plain integers.** A value such as `1h` or `0x10`
+  in `server.config` or `extraEnvVars` stops the boot with an error naming the
+  variable.
+- **The first start types older attribute rows.** Before it listens, the server
+  rewrites every attribute row an older release wrote (one update per row), so
+  attribute filters match them. For a very large attribute table, raise
+  `server.startupProbe.failureThreshold` for that start.
+- **The status document moves** to `/.well-known/authup-configuration`, and
+  `GET /` sends a browser to a landing page.
 
 ## Upgrading to Authup v1.0.0-beta.77
 

@@ -1,8 +1,27 @@
 # authup application mapping
 
 Repository: https://github.com/authup/authup. A local checkout commonly exists
-at `/opt/projects/authup/authup`. This mapping is pinned to v1.0.0-beta.77, the
+at `/opt/projects/authup/authup`. This mapping is pinned to v1.0.0-beta.78, the
 chart `appVersion`.
+
+Verified against release commit `647bfd9d2`. beta.77 to beta.78 changed no CLI
+role or port. `entrypoint.sh` drops the deprecated `server/core` prefix strip
+(#3936; the chart's default args never carried it), and the worker answers
+`GET /` with 404 (the chart probes `/livez` and `/readyz`). Three migrations
+(`1796052599507-EventReferences`, `1796385547331-PolicyRestrictAndClientOwnerCascade`,
+`1796394905962-TypedAttributesAndRealmSettings`) run in the pre-upgrade Job.
+Facts the chart's operators need, none a chart value:
+
+- Integer env variables accept plain decimal notation only; a `1h` or `0x10`
+  stops the boot. The chart's own integer values are schema-typed.
+- The server types legacy attribute rows at boot, before provisioning and
+  before it listens (one update per row), so the startup probe budget
+  (`server.startupProbe`, about 5 minutes by default) bounds that first start.
+- `EVENT_LOG_FEED_SETTLE_SECONDS` (default 10) is new; it rides `server.config`.
+- The status document moves to `/.well-known/authup-configuration`, and
+  `GET /` sends a browser to a landing page.
+
+## beta.76 to beta.77
 
 Verified against tag commit `2ec4cf1d775e94c71ca5a53450e2ee4407b6bf4a`.
 beta.76 to beta.77 changed no image entrypoint, CLI role, port or migration:

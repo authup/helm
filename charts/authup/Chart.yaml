@@ -5,7 +5,7 @@ description: Authup is an authentication & authorization system. This chart
   built-in PostgreSQL, MySQL and Valkey instances.
 type: application
 version: 0.5.7
-appVersion: "1.0.0-beta.77"
+appVersion: "1.0.0-beta.78"
 kubeVersion: ">=1.25.0-0"
 home: https://authup.org
 icon: https://raw.githubusercontent.com/authup/helm/master/assets/icon.svg
@@ -32,6 +32,8 @@ annotations:
       url: https://github.com/authup/helm
   artifacthub.io/changes: |
     - kind: changed
-      description: Track Authup v1.0.0-beta.77; no image entrypoint, CLI role, port or migration change
+      description: Track Authup v1.0.0-beta.78; three database migrations run in the pre-upgrade migration Job, no chart value changes
     - kind: changed
-      description: The admin and account console shells send a script Content-Security-Policy; ADMIN_CONSOLE_CSP_ENABLED / ACCOUNT_CONSOLE_CSP_ENABLED (default true) turn it off through the config values
+      description: The image no longer strips a server/core prefix from the command and the worker answers GET / with 404; the chart's default args and /livez, /readyz probes are unaffected
+    - kind: changed
+      description: The first server start after the upgrade types the attribute rows an older release wrote before it listens; raise server.startupProbe.failureThreshold for very large attribute tables
