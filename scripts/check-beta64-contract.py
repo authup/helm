@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Assert the Authup runtime contract (through beta.78) against rendered manifests."""
+"""Assert the Authup runtime contract (through beta.79) against rendered manifests."""
 
 import subprocess
 import sys
@@ -570,6 +570,31 @@ def check_policy():
         resource_annotations = one(mysql_documents, kind, "mysql")["metadata"]["annotations"]
         assert "argocd.argoproj.io/hook" not in resource_annotations
         assert int(resource_annotations["argocd.argoproj.io/sync-wave"]) < mysql_job_wave
+
+    # beta.79: the driver refuses RSA key retrieval without TLS unless told to.
+    key_retrieval = '{"allowPublicKeyRetrieval":true}'
+    for workload in (
+        one(mysql_documents, "Deployment", "server"),
+        one(mysql_documents, "Deployment", "worker"),
+        one(mysql_documents, "Job", "migration"),
+    ):
+        assert effective_env(workload, mysql_documents)["DB_DRIVER_EXTRA"] == key_retrieval
+    mysql_values = {"postgresql": {"enabled": False}, "mysql": {"enabled": True}}
+    for values, expected in (
+        ({}, None),
+        (
+            {
+                "postgresql": {"enabled": False},
+                "database": {"type": "mysql"},
+                "externalDatabase": {"host": "mysql.example.com", "password": "x"},
+            },
+            None,
+        ),
+        (mysql_values | {"server": {"config": {"DB_DRIVER_EXTRA": "{}"}}}, "{}"),
+    ):
+        documents = render(values)
+        server = one(documents, "Deployment", "server")
+        assert effective_env(server, documents).get("DB_DRIVER_EXTRA") == expected
 
     # Plain Helm (useHelmHooks=true, the default) must render no ArgoCD annotations on
     # the built-in database at all.

@@ -7,9 +7,9 @@
 # authup
 
 ![Version](https://img.shields.io/badge/Version-0.5.8?style=flat-square&color=informational) <!-- x-release-please-version -->
-![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 1.0.0-beta.78](https://img.shields.io/badge/AppVersion-1.0.0--beta.78-informational?style=flat-square)
+![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 1.0.0-beta.79](https://img.shields.io/badge/AppVersion-1.0.0--beta.79-informational?style=flat-square)
 
-Authup is an authentication & authorization system. This chart deploys its combined or split API, console and worker roles, with optional built-in PostgreSQL, MySQL and Valkey instances. It runs Authup v1.0.0-beta.78's
+Authup is an authentication & authorization system. This chart deploys its combined or split API, console and worker roles, with optional built-in PostgreSQL, MySQL and Valkey instances. It runs Authup v1.0.0-beta.79's
 role-based CLI topology:
 
 - one combined API and console workload by default (`start`)
@@ -127,6 +127,39 @@ Notable operational facts (enforced or warned about by the chart):
   env name/value pairs), `server.extraEnvVars`, or a mounted
   `server.configuration` file. See the
   [Authup configuration reference](https://authup.org).
+
+## Upgrading to Authup v1.0.0-beta.79
+
+Beta.79 changes no CLI role, port or chart value. The migration Job applies one
+database migration before the new pods start. Check the upstream
+[upgrade guide](https://github.com/authup/authup/blob/master/docs/src/guide/deployment/upgrading.md)
+for the API and library changes:
+
+- **An external MySQL without TLS needs a driver option.** Authup no longer
+  fetches the server's RSA key over a plain connection, so a login with
+  `caching_sha2_password` (the MySQL 8 and 9 default) can fail, typically after
+  a database restart. Connect over TLS (`ssl`), pass `serverPublicKey`, or
+  accept the risk on a trusted network:
+
+  ```yaml
+  server:
+    config:
+      DB_DRIVER_EXTRA: '{"allowPublicKeyRetrieval":true}'
+  ```
+
+  The variable replaces `db.extra` of `server.configuration` as a whole. The
+  chart sets it for the built-in MySQL; a `server.config.DB_DRIVER_EXTRA` of
+  your own replaces that default. PostgreSQL is not affected.
+- **Provisioned permission policies resolve closer first.** A policy name in
+  `server.provisioning.files` resolves in the permission's own client, then its
+  realm, then among the global policies. A name that exists only in another
+  realm now fails provisioning.
+- **Users can no longer write their own custom attributes** without
+  `user_update`. The upstream guide shows the provisioning file that allows it
+  again.
+- **Custom policy types and remote decision points are new** (`POLICY_TYPES`,
+  `POLICY_ENDPOINTS`). `POLICY_ENDPOINTS` can hold credentials, so pass it
+  through `server.extraEnvVarsSecret` rather than `server.config`.
 
 ## Upgrading to Authup v1.0.0-beta.78
 

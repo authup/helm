@@ -1,8 +1,23 @@
 # authup application mapping
 
 Repository: https://github.com/authup/authup. A local checkout commonly exists
-at `/opt/projects/authup/authup`. This mapping is pinned to v1.0.0-beta.78, the
+at `/opt/projects/authup/authup`. This mapping is pinned to v1.0.0-beta.79, the
 chart `appVersion`.
+
+Verified against release commit `503acf79f`. beta.78 to beta.79 changed no CLI
+role or port; `Dockerfile` and `entrypoint.sh` are unchanged, and the CLI only
+gained `theme schema`. One migration (`1796816597381-ClientOwnedPolicies`) runs
+in the pre-upgrade Job. Facts for the chart:
+
+- The MySQL driver no longer fetches the server's RSA key over a connection
+  without TLS. `authup.server.configEnv` therefore sets `DB_DRIVER_EXTRA` to
+  `{"allowPublicKeyRetrieval":true}` for the built-in MySQL only, for the server,
+  the worker and the migration Job; `server.config.DB_DRIVER_EXTRA` replaces it.
+  The variable is read only next to `DB_TYPE` and replaces the file's `db.extra`.
+- `POLICY_TYPES` and `POLICY_ENDPOINTS` (JSON, may hold credentials) are new and
+  carry no chart value.
+
+## beta.77 to beta.78
 
 Verified against release commit `647bfd9d2`. beta.77 to beta.78 changed no CLI
 role or port. `entrypoint.sh` drops the deprecated `server/core` prefix strip

@@ -5,7 +5,7 @@ description: Authup is an authentication & authorization system. This chart
   built-in PostgreSQL, MySQL and Valkey instances.
 type: application
 version: 0.5.8
-appVersion: "1.0.0-beta.78"
+appVersion: "1.0.0-beta.79"
 kubeVersion: ">=1.25.0-0"
 home: https://authup.org
 icon: https://raw.githubusercontent.com/authup/helm/master/assets/icon.svg
@@ -32,8 +32,8 @@ annotations:
       url: https://github.com/authup/helm
   artifacthub.io/changes: |
     - kind: changed
-      description: Track Authup v1.0.0-beta.78; three database migrations run in the pre-upgrade migration Job, no chart value changes
+      description: Track Authup v1.0.0-beta.79; one database migration runs in the pre-upgrade migration Job, no chart value changes
+    - kind: fixed
+      description: The built-in MySQL sets DB_DRIVER_EXTRA with allowPublicKeyRetrieval, which Authup beta.79 needs to log in without TLS
     - kind: changed
-      description: The image no longer strips a server/core prefix from the command and the worker answers GET / with 404; the chart's default args and /livez, /readyz probes are unaffected
-    - kind: changed
-      description: The first server start after the upgrade types the attribute rows an older release wrote before it listens; raise server.startupProbe.failureThreshold for very large attribute tables
+      description: An external MySQL reached without TLS needs a DB_DRIVER_EXTRA entry in server.config; see the upgrade section of the README

@@ -12,6 +12,13 @@ DB_HOST: {{ include "authup.database.host" . | quote }}
 DB_PORT: {{ include "authup.database.port" . | quote }}
 DB_USERNAME: {{ include "authup.database.user" . | quote }}
 DB_DATABASE: {{ include "authup.database.name" . | quote }}
+{{- /* The chart connects to the built-in MySQL without TLS, where
+       caching_sha2_password needs the server's RSA key fetched in cluster. Built-in only: for
+       an external server that trade-off is the operator's. A server.config entry
+       replaces this default. */}}
+{{- if and (eq (include "authup.database.type" .) "mysql") .Values.mysql.enabled (not (hasKey (.Values.server.config | default dict) "DB_DRIVER_EXTRA")) }}
+DB_DRIVER_EXTRA: {{ `{"allowPublicKeyRetrieval":true}` | quote }}
+{{- end }}
 {{- $publicUrl := include "authup.server.publicUrl" . }}
 {{- if $publicUrl }}
 PUBLIC_URL: {{ $publicUrl | quote }}
