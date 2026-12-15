@@ -84,6 +84,20 @@ jobs:
       - name: Set up chart-testing
         uses: helm/chart-testing-action@v2
 
+      # ct diffs against origin/master, which on a master push already is HEAD:
+      # nothing reads as changed and the install is skipped. Point the ref at the
+      # commit before the push, which is also the chart the upgrade leg starts from.
+      - name: Compare a push against the commit before it
+        if: github.event_name == 'push'
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if git cat-file -e "$BEFORE^{commit}"; then
+            git update-ref refs/remotes/origin/master "$BEFORE"
+          else
+            echo "::warning::$BEFORE is not in this checkout, so the install may be skipped"
+          fi
+
       - name: List changed charts
         id: list-changed
         run: |
