@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.9](https://github.com/authup/helm/compare/root-0.5.8...root-0.5.9) (2026-12-15)
+
+
+### Features
+
+* **authup:** track authup 1.0.0-beta.79 ([d14e048](https://github.com/authup/helm/commit/d14e048249ac75891a9bab1099f5ef1606c1bb31))
+
 ## [0.5.8](https://github.com/authup/helm/compare/root-0.5.7...root-0.5.8) (2026-12-08)
 
 
