@@ -1,8 +1,17 @@
 # authup application mapping
 
 Repository: https://github.com/authup/authup. A local checkout commonly exists
-at `/opt/projects/authup/authup`. This mapping is pinned to v1.0.0-beta.79, the
+at `/opt/projects/authup/authup`. This mapping is pinned to v1.0.0-beta.80, the
 chart `appVersion`.
+
+Verified against release commit `ad9b55227`. beta.79 to beta.80 changed no CLI
+role, port, configuration key or database migration; `Dockerfile` and
+`entrypoint.sh` are unchanged. A `remote` policy naming a credential or withheld
+field in `properties` (`password`, `secret`, `clientSecret`, `email`, ...) is
+refused on write and denies when already stored or provisioned, which can affect
+`server.provisioning.files`.
+
+## beta.78 to beta.79
 
 Verified against release commit `503acf79f`. beta.78 to beta.79 changed no CLI
 role or port; `Dockerfile` and `entrypoint.sh` are unchanged, and the CLI only

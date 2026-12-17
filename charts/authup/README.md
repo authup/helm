@@ -7,9 +7,9 @@
 # authup
 
 ![Version](https://img.shields.io/badge/Version-0.5.9?style=flat-square&color=informational) <!-- x-release-please-version -->
-![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 1.0.0-beta.79](https://img.shields.io/badge/AppVersion-1.0.0--beta.79-informational?style=flat-square)
+![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 1.0.0-beta.80](https://img.shields.io/badge/AppVersion-1.0.0--beta.80-informational?style=flat-square)
 
-Authup is an authentication & authorization system. This chart deploys its combined or split API, console and worker roles, with optional built-in PostgreSQL, MySQL and Valkey instances. It runs Authup v1.0.0-beta.79's
+Authup is an authentication & authorization system. This chart deploys its combined or split API, console and worker roles, with optional built-in PostgreSQL, MySQL and Valkey instances. It runs Authup v1.0.0-beta.80's
 role-based CLI topology:
 
 - one combined API and console workload by default (`start`)
@@ -127,6 +127,19 @@ Notable operational facts (enforced or warned about by the chart):
   env name/value pairs), `server.extraEnvVars`, or a mounted
   `server.configuration` file. See the
   [Authup configuration reference](https://authup.org).
+
+## Upgrading to Authup v1.0.0-beta.80
+
+Beta.80 changes no CLI role, port or chart value and adds no database migration.
+Check the upstream
+[upgrade guide](https://github.com/authup/authup/blob/master/docs/src/guide/deployment/upgrading.md)
+for the API and library changes:
+
+- **A `remote` policy no longer sends withheld record fields.** Its `properties`
+  may not name a credential field or one Authup withholds from its own reads,
+  such as `password`, `secret`, `clientSecret` or `email`. A stored policy, or
+  one in `server.provisioning.files`, that names such a field denies until the
+  field is removed. This concerns deployments that set `POLICY_ENDPOINTS` only.
 
 ## Upgrading to Authup v1.0.0-beta.79
 

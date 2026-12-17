@@ -141,6 +141,19 @@ Notable operational facts (enforced or warned about by the chart):
   `server.configuration` file. See the
   [Authup configuration reference](https://authup.org).
 
+## Upgrading to Authup v1.0.0-beta.80
+
+Beta.80 changes no CLI role, port or chart value and adds no database migration.
+Check the upstream
+[upgrade guide](https://github.com/authup/authup/blob/master/docs/src/guide/deployment/upgrading.md)
+for the API and library changes:
+
+- **A `remote` policy no longer sends withheld record fields.** Its `properties`
+  may not name a credential field or one Authup withholds from its own reads,
+  such as `password`, `secret`, `clientSecret` or `email`. A stored policy, or
+  one in `server.provisioning.files`, that names such a field denies until the
+  field is removed. This concerns deployments that set `POLICY_ENDPOINTS` only.
+
 ## Upgrading to Authup v1.0.0-beta.79
 
 Beta.79 changes no CLI role, port or chart value. The migration Job applies one
