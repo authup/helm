@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.10](https://github.com/authup/helm/compare/authup-0.5.9...authup-0.5.10) (2026-12-17)
+
+
+### Features
+
+* **authup:** track authup 1.0.0-beta.80 ([97bf83c](https://github.com/authup/helm/commit/97bf83c46068a616ba559ba0e8eea8fbba72e969))
+
 ## [0.5.9](https://github.com/authup/helm/compare/authup-0.5.8...authup-0.5.9) (2026-12-15)
 
 
