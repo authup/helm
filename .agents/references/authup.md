@@ -1,8 +1,20 @@
 # authup application mapping
 
 Repository: https://github.com/authup/authup. A local checkout commonly exists
-at `/opt/projects/authup/authup`. This mapping is pinned to v1.0.0-beta.80, the
+at `/opt/projects/authup/authup`. This mapping is pinned to v1.0.0-beta.81, the
 chart `appVersion`.
+
+Verified against release commit `21c8541df`. beta.80 to beta.81 changed no CLI
+role or port; `Dockerfile` and `entrypoint.sh` are unchanged. One migration
+(`1797510475074-ClientCertificatesGlobalFoldersAndRenames`) runs in the
+pre-upgrade Job. One config key was added, `forwardAuthEnabled`
+(`FORWARD_AUTH_ENABLED`, default false, requires `certificateSource`); the
+configuration mechanism moved to `confinity` with keys, env names and
+precedence unchanged. `GET /` redirects to the landing page for every client.
+Provisioning refuses the scope `identity` (now `profile`) and the kebab-case
+built-in policy names.
+
+## beta.79 to beta.80
 
 Verified against release commit `ad9b55227`. beta.79 to beta.80 changed no CLI
 role, port, configuration key or database migration; `Dockerfile` and

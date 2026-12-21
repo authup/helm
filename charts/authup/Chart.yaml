@@ -5,7 +5,7 @@ description: Authup is an authentication & authorization system. This chart
   built-in PostgreSQL, MySQL and Valkey instances.
 type: application
 version: 0.5.10
-appVersion: "1.0.0-beta.80"
+appVersion: "1.0.0-beta.81"
 kubeVersion: ">=1.25.0-0"
 home: https://authup.org
 icon: https://raw.githubusercontent.com/authup/helm/master/assets/icon.svg
@@ -32,6 +32,6 @@ annotations:
       url: https://github.com/authup/helm
   artifacthub.io/changes: |
     - kind: changed
-      description: Track Authup v1.0.0-beta.80; no database migration and no chart value changes
+      description: Track Authup v1.0.0-beta.81; one database migration runs in the pre-upgrade migration Job, no chart value changes
     - kind: changed
-      description: A provisioned remote policy that sends a credential or withheld record field (password, secret, email, ...) denies until the field is removed; see the upgrade section of the README
+      description: A provisioning file that names the scope identity or an old built-in policy name (system.user-names-self-manage, ...) is refused at startup; see the upgrade section of the README
