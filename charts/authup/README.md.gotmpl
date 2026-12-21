@@ -141,6 +141,13 @@ Notable operational facts (enforced or warned about by the chart):
   `server.configuration` file. See the
   [Authup configuration reference](https://authup.org).
 
+## Upgrading to Authup v1.0.0-beta.82
+
+Beta.82 changes no CLI role, port or chart value and adds no database migration.
+`/userinfo` again carries the user id as `id` (the same value as `sub`) for a
+transition period, so a client reading only `id` keeps signing in; `id` is
+deprecated, switch to `sub`.
+
 ## Upgrading to Authup v1.0.0-beta.81
 
 Beta.81 changes no CLI role, port or chart value. The migration Job applies one

@@ -7,9 +7,9 @@
 # authup
 
 ![Version](https://img.shields.io/badge/Version-0.5.11?style=flat-square&color=informational) <!-- x-release-please-version -->
-![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 1.0.0-beta.81](https://img.shields.io/badge/AppVersion-1.0.0--beta.81-informational?style=flat-square)
+![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 1.0.0-beta.82](https://img.shields.io/badge/AppVersion-1.0.0--beta.82-informational?style=flat-square)
 
-Authup is an authentication & authorization system. This chart deploys its combined or split API, console and worker roles, with optional built-in PostgreSQL, MySQL and Valkey instances. It runs Authup v1.0.0-beta.81's
+Authup is an authentication & authorization system. This chart deploys its combined or split API, console and worker roles, with optional built-in PostgreSQL, MySQL and Valkey instances. It runs Authup v1.0.0-beta.82's
 role-based CLI topology:
 
 - one combined API and console workload by default (`start`)
@@ -127,6 +127,13 @@ Notable operational facts (enforced or warned about by the chart):
   env name/value pairs), `server.extraEnvVars`, or a mounted
   `server.configuration` file. See the
   [Authup configuration reference](https://authup.org).
+
+## Upgrading to Authup v1.0.0-beta.82
+
+Beta.82 changes no CLI role, port or chart value and adds no database migration.
+`/userinfo` again carries the user id as `id` (the same value as `sub`) for a
+transition period, so a client reading only `id` keeps signing in; `id` is
+deprecated, switch to `sub`.
 
 ## Upgrading to Authup v1.0.0-beta.81
 

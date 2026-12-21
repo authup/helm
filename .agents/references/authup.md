@@ -1,8 +1,15 @@
 # authup application mapping
 
 Repository: https://github.com/authup/authup. A local checkout commonly exists
-at `/opt/projects/authup/authup`. This mapping is pinned to v1.0.0-beta.81, the
+at `/opt/projects/authup/authup`. This mapping is pinned to v1.0.0-beta.82, the
 chart `appVersion`.
+
+Verified against release commit `3cdd56003`. beta.81 to beta.82 changed no CLI
+role, port, configuration key or database migration; `Dockerfile` and
+`entrypoint.sh` are unchanged. `/userinfo` carries the user id as a deprecated
+`id` claim (the same value as `sub`) for a transition period.
+
+## beta.80 to beta.81
 
 Verified against release commit `21c8541df`. beta.80 to beta.81 changed no CLI
 role or port; `Dockerfile` and `entrypoint.sh` are unchanged. One migration
