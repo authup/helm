@@ -7,9 +7,9 @@
 # authup
 
 ![Version](https://img.shields.io/badge/Version-0.5.12?style=flat-square&color=informational) <!-- x-release-please-version -->
-![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 1.0.0-beta.82](https://img.shields.io/badge/AppVersion-1.0.0--beta.82-informational?style=flat-square)
+![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 1.0.0-beta.83](https://img.shields.io/badge/AppVersion-1.0.0--beta.83-informational?style=flat-square)
 
-Authup is an authentication & authorization system. This chart deploys its combined or split API, console and worker roles, with optional built-in PostgreSQL, MySQL and Valkey instances. It runs Authup v1.0.0-beta.82's
+Authup is an authentication & authorization system. This chart deploys its combined or split API, console and worker roles, with optional built-in PostgreSQL, MySQL and Valkey instances. It runs Authup v1.0.0-beta.83's
 role-based CLI topology:
 
 - one combined API and console workload by default (`start`)
@@ -127,6 +127,36 @@ Notable operational facts (enforced or warned about by the chart):
   env name/value pairs), `server.extraEnvVars`, or a mounted
   `server.configuration` file. See the
   [Authup configuration reference](https://authup.org).
+
+## Upgrading to Authup v1.0.0-beta.83
+
+Beta.83 changes no CLI role, port or chart value. The migration Job applies one
+database migration (`1798398104849-SessionRevocations`). Check the upstream
+[upgrade guide](https://github.com/authup/authup/blob/master/docs/src/guide/deployment/upgrading.md)
+for the API, OAuth2 and library changes, some of them breaking:
+
+- **Replace all server pods at once.** A beta.82 pod that refreshes a beta.83
+  token issues tokens other services refuse, so a rolling update can sign users
+  out. Set this for the upgrade and remove it afterwards; the server is
+  unavailable until the new pods are ready:
+
+  ```yaml
+  server:
+    updateStrategy:
+      type: Recreate
+  ```
+
+  After a rollback to beta.82, users holding a beta.83 token sign in again.
+- **`globalPermissionsExclude` is now `globalPermissionsExcluded`.** A file in
+  `server.provisioning.files` that uses the old key is refused at startup.
+- **An empty secret refuses the start.** The admin password, the system client
+  secret and the encryption key may be absent but not blank. Check the keys of
+  your `auth.existingSecret`; secrets the chart creates are never blank.
+- **`smtp://` on port 465 uses TLS from the start.** If your relay expects plain
+  text there, add `?secure=false` to `smtp.connectionString`.
+- **A password changed through provisioning ends that user's sessions.** A
+  password declared as a hash that differs from the stored one counts as a
+  change.
 
 ## Upgrading to Authup v1.0.0-beta.82
 

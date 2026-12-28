@@ -1,8 +1,26 @@
 # authup application mapping
 
 Repository: https://github.com/authup/authup. A local checkout commonly exists
-at `/opt/projects/authup/authup`. This mapping is pinned to v1.0.0-beta.82, the
+at `/opt/projects/authup/authup`. This mapping is pinned to v1.0.0-beta.83, the
 chart `appVersion`.
+
+Verified against release commit `00ffc3112`. beta.82 to beta.83 changed no CLI
+role or port; `Dockerfile` and `entrypoint.sh` are unchanged. One migration
+(`1798398104849-SessionRevocations`) runs in the pre-upgrade Job. Facts for the
+chart:
+
+- No configuration key was added. `USER_ADMIN_PASSWORD`, `CLIENT_SYSTEM_SECRET`,
+  `SECRETS_ENCRYPTION_KEY`, `REDIS` and `SMTP` also read a `*_FILE` variant, and
+  the first three refuse the start when set but blank. The chart never renders
+  a blank one; an `auth.existingSecret` with an empty key can.
+- A beta.82 replica cannot refresh a beta.83 token correctly, so the server pods
+  are replaced at once (`server.updateStrategy.type=Recreate`) for this upgrade.
+- The worker retries session revocations and signs back-channel logout tokens.
+  It needs `PUBLIC_URL` and `SECRETS_ENCRYPTION_KEY`, which it already shares
+  with the server.
+- The provisioning key `globalPermissionsExclude` is `globalPermissionsExcluded`.
+
+## beta.81 to beta.82
 
 Verified against release commit `3cdd56003`. beta.81 to beta.82 changed no CLI
 role, port, configuration key or database migration; `Dockerfile` and
