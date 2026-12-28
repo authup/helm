@@ -4,6 +4,47 @@ entries:
   - annotations:
       artifacthub.io/changes: |
         - kind: changed
+          description: Track Authup v1.0.0-beta.83; one database migration runs in the pre-upgrade migration Job, no chart value changes
+        - kind: changed
+          description: Replace all server pods at once for this upgrade (server.updateStrategy.type=Recreate), and rename globalPermissionsExclude in provisioning files; see the upgrade section of the README
+      artifacthub.io/license: Apache-2.0
+      artifacthub.io/links: |
+        - name: Documentation
+          url: https://authup.org
+        - name: Source
+          url: https://github.com/authup/helm
+    apiVersion: v2
+    appVersion: 1.0.0-beta.83
+    created: "2026-12-28T10:04:50.228655145Z"
+    description: Authup is an authentication & authorization system. This chart deploys
+      its combined or split API, console and worker roles, with optional built-in
+      PostgreSQL, MySQL and Valkey instances.
+    digest: 15a2e4f7703951ce53910afb4b8fc468b991855ff0fa5921c556ebe20e65bcff
+    home: https://authup.org
+    icon: https://raw.githubusercontent.com/authup/helm/master/assets/icon.svg
+    keywords:
+    - authup
+    - authentication
+    - authorization
+    - oauth2
+    - oidc
+    - identity
+    - sso
+    kubeVersion: '>=1.25.0-0'
+    maintainers:
+    - name: tada5hi
+      url: https://github.com/tada5hi
+    name: authup
+    sources:
+    - https://github.com/authup/helm
+    - https://github.com/authup/authup
+    type: application
+    urls:
+    - https://github.com/authup/helm/releases/download/authup-0.5.13/authup-0.5.13.tgz
+    version: 0.5.13
+  - annotations:
+      artifacthub.io/changes: |
+        - kind: changed
           description: Track Authup v1.0.0-beta.82; no database migration and no chart value changes
       artifacthub.io/license: Apache-2.0
       artifacthub.io/links: |
@@ -938,4 +979,4 @@ entries:
     urls:
     - https://github.com/authup/helm/releases/download/authup-0.1.0/authup-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-21T18:10:55.793826666Z"
+generated: "2026-12-28T10:04:50.228720384Z"
